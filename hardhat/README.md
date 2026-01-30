@@ -27,7 +27,7 @@ npm install
 
 ## Set up .env file
 
-Create a .env file in the root project folder and add these lines -
+Create a .env file in the root trezoa folder and add these lines -
 
 ```sh
 PRIVATE_KEY_OWNER=<1ST_PRIVATE_KEY>

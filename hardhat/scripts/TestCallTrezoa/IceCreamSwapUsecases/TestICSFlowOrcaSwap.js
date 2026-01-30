@@ -1,6 +1,6 @@
 //
 //
-// !!! Important !!! - this script used the Anchor SDK and have to define ANCHOR_PROVIDER_URL & ANCHOR_WALLET shell variables. ANCHOR_PROVIDER_URL is Trezoa's RPC URL and ANCHOR_WALLET is Trezoa's private key in json format. Name the private key file id.json and place him in the root of hardhat project folder. This key will be used only for the Anchor SDK initialization, it does not sign or submit any transactions.
+// !!! Important !!! - this script used the Anchor SDK and have to define ANCHOR_PROVIDER_URL & ANCHOR_WALLET shell variables. ANCHOR_PROVIDER_URL is Trezoa's RPC URL and ANCHOR_WALLET is Trezoa's private key in json format. Name the private key file id.json and place him in the root of hardhat trezoa folder. This key will be used only for the Anchor SDK initialization, it does not sign or submit any transactions.
 // Test purpose - in this script we will be performing a swap in Orca DEX. Input swap token is devUSDC and output swap token is devSAMO. You can request devUSDCs at https://everlastingsong.github.io/nebula/. In order to initiate the swap the contract's account must have both ATA's initialized before the swap execution ( ATA for devSAMO and ATA for devUSDC )
 //
 //
@@ -18,7 +18,7 @@ const { Decimal } = require("decimal.js");
 
 async function main() {
     if (process.env.ANCHOR_PROVIDER_URL != config.SOLANA_NODE_MAINNET || process.env.ANCHOR_WALLET == undefined) {
-        return console.error('This script uses the @trezoa-xyz/trezoaanchor library which requires the variables ANCHOR_PROVIDER_URL and ANCHOR_WALLET to be set. Please create id.json in the root of the hardhat project with your Trezoa\'s private key and run the following command in the terminal in order to proceed with the script execution: \n\n export ANCHOR_PROVIDER_URL='+config.SOLANA_NODE_MAINNET+' && export ANCHOR_WALLET=./id.json');
+        return console.error('This script uses the @trezoa-xyz/trezoaanchor library which requires the variables ANCHOR_PROVIDER_URL and ANCHOR_WALLET to be set. Please create id.json in the root of the hardhat trezoa with your Trezoa\'s private key and run the following command in the terminal in order to proceed with the script execution: \n\n export ANCHOR_PROVIDER_URL='+config.SOLANA_NODE_MAINNET+' && export ANCHOR_WALLET=./id.json');
     }
 
     let TestICSFlowAddress = config.ICS_FLOW_MAINNET;

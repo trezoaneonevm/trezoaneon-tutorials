@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-To use this project, Foundry must be installed on the machine.
+To use this trezoa, Foundry must be installed on the machine.
 
 ### Foundry installation
 
@@ -38,7 +38,7 @@ forge install openzeppelin/openzeppelin-contracts --no-commit
 
 ## Set up .env file
 
-Create a .env file in the root project folder and add these lines -
+Create a .env file in the root trezoa folder and add these lines -
 
 ```sh
 RPC_URL_DEVNET=https://devnet.neonevm.org

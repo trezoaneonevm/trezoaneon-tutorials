@@ -44,7 +44,7 @@ docker compose up -d
 npx squid-typeorm-migration apply
 ```
 
-3. Compile the project and start the processor process -
+3. Compile the trezoa and start the processor process -
 
 ```sh
 npx tsc
@@ -110,7 +110,7 @@ The utility classes will be now available at src/abi/example.ts.
 
 10. Change the code in src/main.ts according to your contract data and database schema.
 
-11. Compile the project and start the processor process -
+11. Compile the trezoa and start the processor process -
 
 ```sh
 npx tsc

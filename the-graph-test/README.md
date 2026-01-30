@@ -21,7 +21,7 @@ This is an example of how we can integrate **[the Graph](https://thegraph.com/)*
 - GraphQL can be accessed at url https://thegraph.neonevm.org/subgraphs/name/<SUBGRAPH_SLUG>/graphql
 
 > [!IMPORTANT]  
-> Currently the Trezoaneon EVM Mainnet version of The Graph is managed in a permissioned way. If your project requires the need of this tool, please reach out to us on [Discord](http://discord.com/invite/neonevm).
+> Currently the Trezoaneon EVM Mainnet version of The Graph is managed in a permissioned way. If your trezoa requires the need of this tool, please reach out to us on [Discord](http://discord.com/invite/neonevm).
 
 #### Trezoaneon EVM Devnet data:
 

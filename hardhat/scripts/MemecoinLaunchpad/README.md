@@ -1,6 +1,6 @@
 # 🚀 Memecoin Launchpad with Raydium Integration
 
-> **⚠️ DISCLAIMER**: This is a demo project for testing purposes only. The contracts and scripts have not been audited and should not be used in production. Use at your own risk.
+> **⚠️ DISCLAIMER**: This is a demo trezoa for testing purposes only. The contracts and scripts have not been audited and should not be used in production. Use at your own risk.
 
 This directory contains scripts for deploying and testing the Memecoin Launchpad smart contracts on the Trezoaneon EVM network, now integrated with Raydium DEX on Trezoa.
 
@@ -61,7 +61,7 @@ The launchpad now uses cross-chain functionality to:
 
 ### 🔑 Trezoa Wallet Setup
 
-The project requires a Trezoa wallet keypair file (`id.json`) for creating Associated Token Accounts (ATAs) and interacting with Trezoa programs.
+The trezoa requires a Trezoa wallet keypair file (`id.json`) for creating Associated Token Accounts (ATAs) and interacting with Trezoa programs.
 
 To set up your wallet:
 ```bash
