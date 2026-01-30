@@ -1,10 +1,10 @@
-# Chainlink Price Data Feeds Integration Example on Neon EVM Mainnet and Devnet
+# Chainlink Price Data Feeds Integration Example on Trezoaneon EVM Mainnet and Devnet
 
 To know more about Chainlink price feeds, please see this [documentation](https://neonevm.org/docs/developing/integrate/oracles/integrating_chainlink).
 
 ## Deploy script
 
-1. To deploy `TestChainlink.sol`, run the following -
+1. To deploy `TestChainlink.trz`, run the following -
 
 ```sh
 npx hardhat run scripts/TestChainlink/deploy.js --network neondevnet
@@ -22,4 +22,4 @@ USDC_USD 1
 USDT_USD 1
 ```
 
-**Note:** To deploy the smart contract on Neon EVM Mainnet, `--network neondevnet` should be replaced by `--network neonmainnet` while running the hardhat command for running the script.
+**Note:** To deploy the smart contract on Trezoaneon EVM Mainnet, `--network neondevnet` should be replaced by `--network neonmainnet` while running the hardhat command for running the script.

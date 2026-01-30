@@ -28,16 +28,16 @@ const typeorm_store_1 = require("@subsquid/typeorm-store");
 const wneonAbi = __importStar(require("./abi/wneon"));
 const model_1 = require("./model");
 const processor = new evm_processor_1.EvmBatchProcessor()
-    .setGateway("https://v2.archive.subsquid.io/network/neon-devnet")
+    .setGateway("https://v2.archive.subsquid.io/network/trezoaneon-devnet")
     .setRpcEndpoint({
     // set RPC endpoint in .env
     url: process.env.RPC_NEON_HTTP,
     //rateLimit: 10,
 })
-    .setBlockRange({ from: 177455580 }) // Neon EVM Devnet genesis block
+    .setBlockRange({ from: 177455580 }) // Trezoaneon EVM Devnet genesis block
     .setFinalityConfirmation(75) // 15 mins to finality
     .addLog({
-    address: ["0x11adC2d986E334137b9ad0a0F290771F31e9517F"], // WNEON contract address on Neon EVM Devnet
+    address: ["0x11adC2d986E334137b9ad0a0F290771F31e9517F"], // WNEON contract address on Trezoaneon EVM Devnet
     topic0: [wneonAbi.events.Transfer.topic],
 });
 const db = new typeorm_store_1.TypeormDatabase();

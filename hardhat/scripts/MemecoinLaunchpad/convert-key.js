@@ -1,4 +1,4 @@
-const { Keypair } = require('@solana/web3.js');
+const { Keypair } = require('@trezoa/web3.js');
 const bs58 = require('bs58').default;
 const fs = require('fs');
 

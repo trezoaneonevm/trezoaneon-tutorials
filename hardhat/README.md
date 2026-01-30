@@ -1,16 +1,16 @@
-# Neon tutorials with Hardhat
+# Trezoaneon tutorials with Hardhat
 
-This directory contains several examples to deploy smart contracts on Neon EVM Devnet or Mainnet.
+This directory contains several examples to deploy smart contracts on Trezoaneon EVM Devnet or Mainnet.
 
 ## Cloning repository
 
 Run command
 
 ```sh
-git clone https://github.com/neonlabsorg/neon-tutorials.git
+git clone https://github.com/neonlabsorg/trezoaneon-tutorials.git
 ```
 
-**NOTE** All the next operations must be performed from the **neon-tutorials/hardhat** directory.
+**NOTE** All the next operations must be performed from the **trezoaneon-tutorials/hardhat** directory.
 
 ## Install the required dependencies
 
@@ -18,9 +18,9 @@ git clone https://github.com/neonlabsorg/neon-tutorials.git
 npm install
 ```
 
-## Setup Neon network in the Metamask wallet
+## Setup Trezoaneon network in the Metamask wallet
 
-1. Go to [Chainlist](https://chainlist.org/?search=Neon+EVM&testnets=true) and add the Neon EVM DevNet and Neon EVM MainNet networks to your Metamask wallet.
+1. Go to [Chainlist](https://chainlist.org/?search=Trezoaneon+EVM&testnets=true) and add the Trezoaneon EVM DevNet and Trezoaneon EVM MainNet networks to your Metamask wallet.
 2. Airdrop at most 100 NEONs to the created **account #1** [from here](https://neonfaucet.org/)
 3. Copy your Metamask account's private key (Account Details >> Export Private Key) and insert them into **.env**
    **NOTE!** Add **0x** prefix at the beginning
@@ -37,12 +37,12 @@ USER2_KEY=<3RD_PRIVATE_KEY>
 
 ## References to the example scripts to deploy contracts
 
-1. [TestERC20](https://github.com/neonlabsorg/neon-tutorials/blob/main/hardhat/scripts/TestERC20/README.md)
-2. [TestERC721](https://github.com/neonlabsorg/neon-tutorials/blob/main/hardhat/scripts/TestERC721/README.md)
-3. [TestAPI3](https://github.com/neonlabsorg/neon-tutorials/blob/main/hardhat/scripts/TestAPI3/README.md)
-4. [TestChainlink](https://github.com/neonlabsorg/neon-tutorials/blob/main/hardhat/scripts/TestChainlink)
-5. [TestReadSolanaData](https://github.com/neonlabsorg/neon-tutorials/blob/main/hardhat/scripts/TestReadSolanaData/README.md)
-6. [TestCallSolana](https://github.com/neonlabsorg/neon-tutorials/blob/main/hardhat/scripts/TestCallSolana/README.md)
+1. [TestERC20](https://github.com/neonlabsorg/trezoaneon-tutorials/blob/main/hardhat/scripts/TestERC20/README.md)
+2. [TestERC721](https://github.com/neonlabsorg/trezoaneon-tutorials/blob/main/hardhat/scripts/TestERC721/README.md)
+3. [TestAPI3](https://github.com/neonlabsorg/trezoaneon-tutorials/blob/main/hardhat/scripts/TestAPI3/README.md)
+4. [TestChainlink](https://github.com/neonlabsorg/trezoaneon-tutorials/blob/main/hardhat/scripts/TestChainlink)
+5. [TestReadSolanaData](https://github.com/neonlabsorg/trezoaneon-tutorials/blob/main/hardhat/scripts/TestReadSolanaData/README.md)
+6. [TestCallSolana](https://github.com/neonlabsorg/trezoaneon-tutorials/blob/main/hardhat/scripts/TestCallSolana/README.md)
 
 ## Verify smart contracts on NeonScan
 
@@ -74,16 +74,16 @@ etherscan: {
         network: "neonevm",
         chainId: 245022926,
         urls: {
-          apiURL: "https://neon-devnet.blockscout.com/api",
-          browserURL: "https://neon-devnet.blockscout.com",
+          apiURL: "https://trezoaneon-devnet.blockscout.com/api",
+          browserURL: "https://trezoaneon-devnet.blockscout.com",
         },
       },
       {
         network: "neonevm",
         chainId: 245022934,
         urls: {
-          apiURL: "https://neon.blockscout.com/api",
-          browserURL: "https://neon.blockscout.com",
+          apiURL: "https://trezoaneon.blockscout.com/api",
+          browserURL: "https://trezoaneon.blockscout.com",
         },
       },
     ],

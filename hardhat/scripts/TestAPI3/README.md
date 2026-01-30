@@ -1,10 +1,10 @@
-# API3 Price Feeds Integration Example on Neon EVM Mainnet and Devnet
+# API3 Price Feeds Integration Example on Trezoaneon EVM Mainnet and Devnet
 
 To know more about API3 price feeds, please see this [documentation](https://neonevm.org/docs/developing/integrate/oracles/integrating_api3).
 
 ## Deploy script
 
-1. To deploy `TestAPI3.sol`, run the following -
+1. To deploy `TestAPI3.trz`, run the following -
 
 ```sh
 npx hardhat run scripts/TestAPI3/deploy.js --network neondevnet
@@ -28,4 +28,4 @@ The result represents an array with the following parameters:
 - 1st parameter - Price
 - 2nd parameter - Timestamp of the last price push
 
-**Note:** To deploy the smart contract on Neon EVM Mainnet, `--network neondevnet` should be replaced by `--network neonmainnet` while running the hardhat command for running the script.
+**Note:** To deploy the smart contract on Trezoaneon EVM Mainnet, `--network neondevnet` should be replaced by `--network neonmainnet` while running the hardhat command for running the script.

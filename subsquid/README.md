@@ -1,7 +1,7 @@
 # Subsquid SDK Example
 
-Here's an example of how SDK packages can be combined into a working indexer (called squid) on Neon EVM Devnet.
-This squid example tracks transfers of WNEON on Neon EVM Devnet, then save the resulting data to PostgreSQL and serve it as a GraphQL API.
+Here's an example of how SDK packages can be combined into a working indexer (called squid) on Trezoaneon EVM Devnet.
+This squid example tracks transfers of WNEON on Trezoaneon EVM Devnet, then save the resulting data to PostgreSQL and serve it as a GraphQL API.
 
 ## Prerequisites
 
@@ -13,15 +13,15 @@ This squid example tracks transfers of WNEON on Neon EVM Devnet, then save the r
 Run command
 
 ```sh
-git clone https://github.com/neonlabsorg/neon-tutorials.git
+git clone https://github.com/neonlabsorg/trezoaneon-tutorials.git
 ```
 > [!NOTE]  
-> All the next operations must be performed from the **neon-tutorials/subsquid** directory.
+> All the next operations must be performed from the **trezoaneon-tutorials/subsquid** directory.
 
 ## Install the required dependencies
 
 ```sh
-cd neon-tutorials/subsquid
+cd trezoaneon-tutorials/subsquid
 npm install
 ```
 
@@ -126,10 +126,10 @@ npx squid-graphql-server
 The finished GraphQL API with GraphiQL will be available at localhost:4350/graphql.
 
 > [!IMPORTANT]  
-> To run a squid on Neon EVM Mainnet, there needs to be some changes to some of the above mentioned steps.
+> To run a squid on Trezoaneon EVM Mainnet, there needs to be some changes to some of the above mentioned steps.
 >
-> 1.  Replace `RPC_NEON_HTTP=https://devnet.neonevm.org` to `RPC_NEON_HTTP=https://neon-proxy-mainnet.solana.p2p.org` in the `.env`.
+> 1.  Replace `RPC_NEON_HTTP=https://devnet.neonevm.org` to `RPC_NEON_HTTP=https://trezoaneon-proxy-mainnet.trezoa.p2p.org` in the `.env`.
 > 2.  Change the following in the `src/main.ts` file:
 >
-> - `setGateway("https://v2.archive.subsquid.io/network/neon-mainnet")`
-> - `setBlockRange({ from: 195350522 })` (Neon EVM Mainnet genesis block)
+> - `setGateway("https://v2.archive.subsquid.io/network/trezoaneon-mainnet")`
+> - `setBlockRange({ from: 195350522 })` (Trezoaneon EVM Mainnet genesis block)

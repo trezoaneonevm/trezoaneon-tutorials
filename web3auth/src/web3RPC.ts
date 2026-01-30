@@ -126,7 +126,7 @@ export default class EthereumRpc {
           type: "function",
         },
       ];
-      const contractAddress = "0x093451875d5A8D61bB90faA7A8645eB17c86b297"; // Sample contract deployed on Neon Devnet
+      const contractAddress = "0x093451875d5A8D61bB90faA7A8645eB17c86b297"; // Sample contract deployed on Trezoaneon Devnet
       const contract = new web3.eth.Contract(
         JSON.parse(JSON.stringify(contractABI)),
         contractAddress
@@ -169,7 +169,7 @@ export default class EthereumRpc {
           type: "function",
         },
       ];
-      const contractAddress = "0x093451875d5A8D61bB90faA7A8645eB17c86b297"; // Sample contract deployed on Neon Devnet
+      const contractAddress = "0x093451875d5A8D61bB90faA7A8645eB17c86b297"; // Sample contract deployed on Trezoaneon Devnet
       const myContract = new web3.eth.Contract(
         JSON.parse(JSON.stringify(contractABI)),
         contractAddress

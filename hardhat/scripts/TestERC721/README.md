@@ -1,10 +1,10 @@
-# Deploying an ERC721 non-fungible token example on Neon EVM Mainnet and Devnet
+# Deploying an ERC721 non-fungible token example on Trezoaneon EVM Mainnet and Devnet
 
-This is an example of deploying an ERC721 non-fungible token on Neon EVM Devnet and Mainnet.
+This is an example of deploying an ERC721 non-fungible token on Trezoaneon EVM Devnet and Mainnet.
 
 ## Deploy script
 
-1. To deploy `TestERC721.sol`, run the following -
+1. To deploy `TestERC721.trz`, run the following -
 
 ```sh
 npx hardhat run scripts/TestERC721/deploy.js --network neondevnet
@@ -30,4 +30,4 @@ npx hardhat run scripts/TestERC721/mint.js --network neondevnet
 TestERC721 NFT with tokenId 2009 has been minted to 0x9CE2A03A7a258fB96d04Afb8Dd84b69A748B5959
 ```
 
-**Note:** To deploy the smart contract on Neon EVM Mainnet, `--network neondevnet` should be replaced by `--network neonmainnet` while running the hardhat command for running the script.
+**Note:** To deploy the smart contract on Trezoaneon EVM Mainnet, `--network neondevnet` should be replaced by `--network neonmainnet` while running the hardhat command for running the script.

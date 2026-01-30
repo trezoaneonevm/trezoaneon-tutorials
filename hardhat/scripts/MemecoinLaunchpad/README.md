@@ -2,66 +2,66 @@
 
 > **⚠️ DISCLAIMER**: This is a demo project for testing purposes only. The contracts and scripts have not been audited and should not be used in production. Use at your own risk.
 
-This directory contains scripts for deploying and testing the Memecoin Launchpad smart contracts on the Neon EVM network, now integrated with Raydium DEX on Solana.
+This directory contains scripts for deploying and testing the Memecoin Launchpad smart contracts on the Trezoaneon EVM network, now integrated with Raydium DEX on Trezoa.
 
 ## 📝 Contracts
 
 1. **BondingCurve**: Implements the bonding curve algorithm for token price calculation
-2. **[TokenFactory](../../contracts/MemecoinLaunchpad/TokenFactory.sol)**: Main contract that creates ERC20 tokens, manages the funding and trading phases, and creates Raydium liquidity pools
-3. **ERC20ForSplMintable**: Token contract backed by SPL tokens
-4. **CallSolana**: Contract that enables cross-chain calls from Neon EVM to Solana
+2. **[TokenFactory](../../contracts/MemecoinLaunchpad/TokenFactory.trz)**: Main contract that creates ERC20 tokens, manages the funding and trading phases, and creates Raydium liquidity pools
+3. **ERC20ForSplMintable**: Token contract backed by TPL tokens
+4. **CallSolana**: Contract that enables cross-chain calls from Trezoaneon EVM to Trezoa
 
 ## 🔄 Deployment Process
 
 The deployment script ([`deploy.js`](deploy.js)) performs the following actions:
 
 1. 📄 Deploys the `BondingCurve` contract with preset parameters
-2. 🏭 Deploys the [`TokenFactory`](../../contracts/MemecoinLaunchpad/TokenFactory.sol) contract with the following dependencies:
+2. 🏭 Deploys the [`TokenFactory`](../../contracts/MemecoinLaunchpad/TokenFactory.trz) contract with the following dependencies:
    - ERC20ForSplFactory address
    - BondingCurve address
    - WSOL token address
    - Fee percentage (in basis points)
-3. ✅ Verifies both contracts on the Neon Blockscout explorer
+3. ✅ Verifies both contracts on the Trezoaneon Blockscout explorer
 4. 💾 Saves all contract addresses and Raydium configuration to a [`config.json`](config.json) file for later use
 
 ## 🧪 Testing Process
 
 The test script ([`demo.js`](demo.js)) loads the contract addresses from the [`config.json`](config.json) file and performs these actions:
 
-1. 🆕 Creates a new token through the [`TokenFactory`](../../contracts/MemecoinLaunchpad/TokenFactory.sol)
-2. 🔄 Retrieves and converts the Solana token mint addresses for integration with Raydium
+1. 🆕 Creates a new token through the [`TokenFactory`](../../contracts/MemecoinLaunchpad/TokenFactory.trz)
+2. 🔄 Retrieves and converts the Trezoa token mint addresses for integration with Raydium
 3. 💰 Executes a first buy transaction (25% of funding goal)
 4. 💰 Sells 50% of the acquired tokens
 5. 🎯 Performs a final buy to meet the funding goal, which triggers the creation of a Raydium liquidity pool
 6. 🔒 Locks the liquidity in the Raydium pool
 7. ✅ Verifies that the token state has changed to TRADING
 
-## ⛓️ Solana Integration
+## ⛓️ Trezoa Integration
 
 The launchpad now uses cross-chain functionality to:
 
-1. 🪙 Create SPL tokens via the ERC20ForSpl factory
+1. 🪙 Create TPL tokens via the ERC20ForSpl factory
 2. 🏊‍♂️ Create Raydium CPMM liquidity pools when funding goals are met
-3. 🔄 Convert between EVM addresses (hex) and Solana addresses (base58) automatically
+3. 🔄 Convert between EVM addresses (hex) and Trezoa addresses (base58) automatically
 
 ## 📚 Usage
 
 ### 📋 Prerequisites
 
 - ✅ Node.js and npm installed
-- ✅ Hardhat configured for Neon network
-- ✅ Funded wallet on Neon network
+- ✅ Hardhat configured for Trezoaneon network
+- ✅ Funded wallet on Trezoaneon network
 - ✅ Raydium SDK v2 installed (`npm install @raydium-io/raydium-sdk-v2`)
-- ✅ Solana web3.js installed (`npm install @solana/web3.js @solana/spl-token`)
-- ✅ Solana wallet keypair file (`id.json`) for creating Associated Token Accounts (ATAs)
+- ✅ Trezoa web3.js installed (`npm install @trezoa/web3.js @trezoa/tpl-token`)
+- ✅ Trezoa wallet keypair file (`id.json`) for creating Associated Token Accounts (ATAs)
 - ✅ Set the `ANCHOR_WALLET` environment variable:
   ```bash
   export ANCHOR_WALLET=./id.json
   ```
 
-### 🔑 Solana Wallet Setup
+### 🔑 Trezoa Wallet Setup
 
-The project requires a Solana wallet keypair file (`id.json`) for creating Associated Token Accounts (ATAs) and interacting with Solana programs.
+The project requires a Trezoa wallet keypair file (`id.json`) for creating Associated Token Accounts (ATAs) and interacting with Trezoa programs.
 
 To set up your wallet:
 ```bash
@@ -109,7 +109,7 @@ Default parameters:
 - 📊 **BONDING_CURVE_A**: 1e15
 - 📈 **BONDING_CURVE_B**: 2e15
 - 💰 **FEE_PERCENT**: 300 (3%)
-- 🎯 **FUNDING_GOAL**: 0.1 SOL
+- 🎯 **FUNDING_GOAL**: 0.1 TRZ
 
 ## 🔄 Transaction Flow
 
@@ -127,4 +127,4 @@ If you encounter issues:
 1. 💰 Ensure your wallet has sufficient WSOL
 2. ✅ Check that the `config.json` file exists and contains valid addresses
 3. 🔍 Verify the deployed contracts on Blockscout explorer
-4. 🔎 Check Solana Explorer for created pools and token mints 
+4. 🔎 Check Trezoa Explorer for created pools and token mints 

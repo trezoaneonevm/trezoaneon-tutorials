@@ -1,6 +1,6 @@
-# Example deploying ERC20 to Neon EVM Devnet using Foundry
+# Example deploying ERC20 to Trezoaneon EVM Devnet using Foundry
 
-This example contains all the files necessary to deploy simplest ERC20-like contract using Neon onto the Solana blockchain.
+This example contains all the files necessary to deploy simplest ERC20-like contract using Trezoaneon onto the Trezoa blockchain.
 
 ## Running tests
 
@@ -8,13 +8,13 @@ This example contains all the files necessary to deploy simplest ERC20-like cont
 forge test --match-contract ContractTest --gas-report --rpc-url $RPC_URL_DEVNET --evm-version cancun
 ```
 
-This command runs the test file ./test/TestERC20/TestERC20.t.sol. After successfully running this step you should get console output similar to:
+This command runs the test file ./test/TestERC20/TestERC20.t.trz. After successfully running this step you should get console output similar to:
 
 ```sh
 [[⠊] Compiling...
 No files changed, compilation skipped
 
-Ran 26 tests for test/TestERC20/TestERC20.t.sol:ContractTest
+Ran 26 tests for test/TestERC20/TestERC20.t.trz:ContractTest
 [PASS] testApprove() (gas: 58558)
 [PASS] testBurn() (gas: 122193)
 [PASS] testFailApproveFromZeroAddress() (gas: 32333)
@@ -49,7 +49,7 @@ Suite result: ok. 26 passed; 0 failed; 0 skipped; finished in 79.58s (232.19s CP
 1. Deploy contract
 
 ```sh
-forge script script/TestERC20/DeployTestERC20.s.sol:DeployTestERC20Script --broadcast --rpc-url $RPC_URL_DEVNET --legacy --skip-simulation --evm-version cancun
+forge script script/TestERC20/DeployTestERC20.s.trz:DeployTestERC20Script --broadcast --rpc-url $RPC_URL_DEVNET --legacy --skip-simulation --evm-version cancun
 ```
 
 After successfully running this step you should get console output similar to:
@@ -87,7 +87,7 @@ Total Paid: 5.7943561133217 ETH (33229200 gas * avg 174.37543225 gwei)
 2. Mint tokens to the deployer account and transfer tokens from the deployer account to another account
 
 ```sh
-forge script script/TestERC20/MintTestERC20.s.sol:MintTestERC20Script --broadcast --rpc-url $RPC_URL_DEVNET --legacy --skip-simulation --evm-version cancun
+forge script script/TestERC20/MintTestERC20.s.trz:MintTestERC20Script --broadcast --rpc-url $RPC_URL_DEVNET --legacy --skip-simulation --evm-version cancun
 ```
 
 After successfully running this step you should get console output similar to:
@@ -137,14 +137,14 @@ ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
 Total Paid: 0.0034876870402 ETH (20000 gas * avg 174.38435201 gwei)
 ```
 
-**_NOTE_:** The native token displayed above should be NEON instead of ETH and the unit should be Galan instead of gwei (It is not possible to customize the display).
+**_NOTE_:** The native token displayed above should be TREZOANEON instead of ETH and the unit should be Galan instead of gwei (It is not possible to customize the display).
 
 ## Deploying contract, minting tokens, transferring tokens without using Foundry Scripts
 
 1. Deploy contract
 
 ```sh
-forge create --rpc-url $RPC_URL_DEVNET --private-key $PRIVATE_KEY src/TestERC20/TestERC20.sol:TestERC20 --constructor-args "Test ERC20 Token" "TERC20" --legacy
+forge create --rpc-url $RPC_URL_DEVNET --private-key $PRIVATE_KEY src/TestERC20/TestERC20.trz:TestERC20 --constructor-args "Test ERC20 Token" "TERC20" --legacy
 ```
 
 After successfully running this step you should get console output similar to:
@@ -222,7 +222,7 @@ type                    0
 This is an example for verification of smart contracts on Blockcout using Foundry.
 
 ```sh
-forge verify-contract --chain-id $CHAIN_ID_DEVNET <contract_address> src/TestERC20/TestERC20.sol:TestERC20 --verifier-url $VERIFIER_URL_BLOCKSCOUT --verifier blockscout
+forge verify-contract --chain-id $CHAIN_ID_DEVNET <contract_address> src/TestERC20/TestERC20.trz:TestERC20 --verifier-url $VERIFIER_URL_BLOCKSCOUT --verifier blockscout
 ```
 
 After successfully running this step you should get console output similar to:
@@ -230,10 +230,10 @@ After successfully running this step you should get console output similar to:
 ```sh
 Start verifying contract `0x5537599aa2F97Dd60a66342522a465A7f2e40Ff9` deployed on 245022926
 
-Submitting verification for [src/TestERC20/TestERC20.sol:TestERC20] "0x5537599aa2F97Dd60a66342522a465A7f2e40Ff9".
+Submitting verification for [src/TestERC20/TestERC20.trz:TestERC20] "0x5537599aa2F97Dd60a66342522a465A7f2e40Ff9".
 Submitted contract for verification:
 	Response: `OK`
 	GUID: `5537599aa2f97dd60a66342522a465a7f2e40ff9654118b3`
 	URL:
-        https://neon-devnet.blockscout.com/api?/address/0x5537599aa2f97dd60a66342522a465a7f2e40ff9
+        https://trezoaneon-devnet.blockscout.com/api?/address/0x5537599aa2f97dd60a66342522a465a7f2e40ff9
 ```

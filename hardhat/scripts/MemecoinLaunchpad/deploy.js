@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { DEVNET_PROGRAM_ID } = require("@raydium-io/raydium-sdk-v2");
 
-const BLOCKSCOUT_EXPLORER_URL = "https://neon-devnet.blockscout.com/tx/";
+const BLOCKSCOUT_EXPLORER_URL = "https://trezoaneon-devnet.blockscout.com/tx/";
 const WSOL_TOKEN_ADDRESS = "0xc7Fc9b46e479c5Cb42f6C458D1881e55E6B7986c";
 const ERC20_FOR_SPL_FACTORY_ADDRESS = "0xF6b17787154C418d5773Ea22Afc87A95CAA3e957";
 
@@ -95,7 +95,7 @@ async function main() {
         TOKEN_FACTORY_ADDRESS: tokenFactoryAddress,
         BONDING_CURVE_ADDRESS: bondingCurveAddress,
         FEE_PERCENT,
-        SOLANA_RPC_URL: "https://api.devnet.solana.com",
+        SOLANA_RPC_URL: "https://api.devnet.trezoa.com",
         TOKENS: {
             WSOL_MINT: "So11111111111111111111111111111111111111112"
         }

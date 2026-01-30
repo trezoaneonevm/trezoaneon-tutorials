@@ -1,13 +1,13 @@
 const { ethers } = require("hardhat");
 const fs = require("fs");
 const path = require("path");
-const web3 = require("@solana/web3.js");
+const web3 = require("@trezoa/web3.js");
 const {
     getAssociatedTokenAddressSync,
     TOKEN_PROGRAM_ID,
     createAssociatedTokenAccountInstruction,
     ASSOCIATED_TOKEN_PROGRAM_ID,
-} = require("@solana/spl-token");
+} = require("@trezoa/tpl-token");
 const {
     Raydium,
     TxVersion,
@@ -17,7 +17,7 @@ const {
     getCpmmPdaAmmConfigId,
 } = require("@raydium-io/raydium-sdk-v2");
 const BN = require("bn.js");
-const BLOCKSCOUT_EXPLORER_URL = "https://neon-devnet.blockscout.com/tx/";
+const BLOCKSCOUT_EXPLORER_URL = "https://trezoaneon-devnet.blockscout.com/tx/";
 const bs58 = require("bs58");
 require('dotenv').config();
 const { config } = require("../TestCallSolana/config.js");
@@ -41,7 +41,7 @@ try {
     process.exit(1);
 }
 
-const SOLANA_RPC_URL = localConfig.SOLANA_RPC_URL || "https://api.devnet.solana.com";
+const SOLANA_RPC_URL = localConfig.SOLANA_RPC_URL || "https://api.devnet.trezoa.com";
 const connection = new web3.Connection(SOLANA_RPC_URL, "processed");
 
 const txVersion = TxVersion.LEGACY;
@@ -77,15 +77,15 @@ const {
     FEE_PERCENT
 } = localConfig;
 
-// Funding goal: 0.1 SOL
-const FUNDING_GOAL_MULTIPLIER = 100000000n; // 0.1 SOL (0.1 * 10^9)
+// Funding goal: 0.1 TRZ
+const FUNDING_GOAL_MULTIPLIER = 100000000n; // 0.1 TRZ (0.1 * 10^9)
 const BUY_BUFFER = 120n; // 20% buffer to ensure we reach the goal
 // Add timestamp to token name to avoid collisions
 const timestamp = Date.now();
 const TOKEN_NAME = `NeonMeme${timestamp}`;
 const TOKEN_SYMBOL = `NM${timestamp.toString().slice(-4)}`;
 
-// Enum to match TokenFactory.sol's TokenState enum
+// Enum to match TokenFactory.trz's TokenState enum
 const TokenState = {
     NOT_CREATED: 0n,
     FUNDING: 1n,
@@ -99,7 +99,7 @@ async function logTransaction(tx, description) {
     return receipt;
 }
 
-// Helper function to create ATAs directly via Solana Web3.js
+// Helper function to create ATAs directly via Trezoa Web3.js
 async function createATAsForPayer(connection, payerBase58, tokenMints) {
     console.log("\n🔑 Creating Associated Token Accounts...");
     let keypair;
@@ -263,8 +263,8 @@ async function main() {
     const raydium = await initSdk();
     console.log("🧪 Testing MemecoinLaunchpad contracts with Raydium integration...");
 
-    const wsolToken = await ethers.getContractAt("@openzeppelin/contracts/token/ERC20/IERC20.sol:IERC20", WSOL_TOKEN_ADDRESS);
-    const wsolMetadata = await ethers.getContractAt("@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol:IERC20Metadata", WSOL_TOKEN_ADDRESS);
+    const wsolToken = await ethers.getContractAt("@openzeppelin/contracts/token/ERC20/IERC20.trz:IERC20", WSOL_TOKEN_ADDRESS);
+    const wsolMetadata = await ethers.getContractAt("@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.trz:IERC20Metadata", WSOL_TOKEN_ADDRESS);
     const wsolDecimals = await wsolMetadata.decimals();
 
     const TokenFactory = await ethers.getContractAt("TokenFactory", TOKEN_FACTORY_ADDRESS);
@@ -291,7 +291,7 @@ async function main() {
     const newTokenAddress = tokenCreatedEvents[0].args.token;
     console.log(`✅ Token created at: ${newTokenAddress}`);
 
-    const tokenContract = await ethers.getContractAt("contracts/MemecoinLaunchpad/interfaces/IERC20.sol:IERC20", newTokenAddress);
+    const tokenContract = await ethers.getContractAt("contracts/MemecoinLaunchpad/interfaces/IERC20.trz:IERC20", newTokenAddress);
 
     const payer = await TokenFactory.getPayer();
     const payerBase58 = ethers.encodeBase58(payer);
@@ -314,7 +314,7 @@ async function main() {
 
         // 2. First buy - small amount that won't reach funding goal
         console.log("\n💰 Step 2: First buy - small amount...");
-        const smallBuyAmount = FUNDING_GOAL_MULTIPLIER / 4n; // 0.025 SOL
+        const smallBuyAmount = FUNDING_GOAL_MULTIPLIER / 4n; // 0.025 TRZ
         console.log(`   Amount: ${ethers.formatUnits(smallBuyAmount, wsolDecimals)} WSOL`);
 
         await logTransaction(

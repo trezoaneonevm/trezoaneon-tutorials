@@ -14,27 +14,27 @@ import { getDefaultExternalAdapters } from "@web3auth/default-evm-adapter";
 const clientId =
   "BPi5PB_UiIZ-cPz1GtV5i1I2iOSOHuimiXBI0e-Oe_u6X3oVAbCiAZOTEBtTXw4tsluTITPqA8zMsfxIKMjiqNQ"; // get from https://dashboard.web3auth.io
 
-// Neon EVM Devnet
+// Trezoaneon EVM Devnet
 const chainConfig = {
   chainId: "0xe9ac0ce",
   rpcTarget: "https://devnet.neonevm.org",
   chainNamespace: CHAIN_NAMESPACES.EIP155,
-  displayName: "Neon EVM Devnet",
+  displayName: "Trezoaneon EVM Devnet",
   blockExplorerUrl: "https://devnet.neonscan.org",
-  ticker: "NEON",
-  tickerName: "Neon",
+  ticker: "TREZOANEON",
+  tickerName: "Trezoaneon",
   logo: "",
 };
 
-// Neon EVM Mainnet
+// Trezoaneon EVM Mainnet
 /* const chainConfig = {
     chainId: "0xe9ac0d6",
-    rpcTarget: "https://neon-proxy-mainnet.solana.p2p.org",
+    rpcTarget: "https://trezoaneon-proxy-mainnet.trezoa.p2p.org",
     chainNamespace: CHAIN_NAMESPACES.EIP155,
-    displayName: "Neon EVM Mainnet",
+    displayName: "Trezoaneon EVM Mainnet",
     blockExplorerUrl: "https://neonscan.org",
-    ticker: "NEON",
-    tickerName: "Neon",
+    ticker: "TREZOANEON",
+    tickerName: "Trezoaneon",
     logo: ""
 }; */
 
@@ -302,7 +302,7 @@ function App() {
         >
           Web3Auth{" "}
         </a>
-        & ReactJS Neon EVM Example
+        & ReactJS Trezoaneon EVM Example
       </h1>
 
       <div className="grid">{loggedIn ? loggedInView : unloggedInView}</div>

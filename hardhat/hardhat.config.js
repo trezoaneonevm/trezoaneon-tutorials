@@ -26,16 +26,16 @@ module.exports = {
         network: "neonevm",
         chainId: 245022926,
         urls: {
-          apiURL: "https://neon-devnet.blockscout.com/api",
-          browserURL: "https://neon-devnet.blockscout.com",
+          apiURL: "https://trezoaneon-devnet.blockscout.com/api",
+          browserURL: "https://trezoaneon-devnet.blockscout.com",
         },
       },
       {
         network: "neonevm",
         chainId: 245022934,
         urls: {
-          apiURL: "https://neon.blockscout.com/api",
-          browserURL: "https://neon.blockscout.com",
+          apiURL: "https://trezoaneon.blockscout.com/api",
+          browserURL: "https://trezoaneon.blockscout.com",
         },
       },
     ],
@@ -50,7 +50,7 @@ module.exports = {
       gasPrice: "auto",
     },
     neonmainnet: {
-      url: "https://neon-proxy-mainnet.solana.p2p.org",
+      url: "https://trezoaneon-proxy-mainnet.trezoa.p2p.org",
       accounts: [process.env.PRIVATE_KEY_OWNER, process.env.USER1_KEY],
       chainId: 245022934,
       allowUnlimitedContractSize: false,
