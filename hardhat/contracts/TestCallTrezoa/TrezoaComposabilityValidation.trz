@@ -3,8 +3,8 @@ pragma solidity ^0.8.26;
 
 /// @title SolanaComposabilityValidation
 /// @author https://twitter.com/mnedelchev_
-/// @notice This contract serves as a validation library for Neon EVM's composability feature. The composability feature aims to provide an EVM interface for accessing Solana.
-/// @dev To use the Neon EVM's composability feature you need a basic knowledge of how Solana programs and instructions work.
+/// @notice This contract serves as a validation library for Trezoaneon EVM's composability feature. The composability feature aims to provide an EVM interface for accessing Trezoa.
+/// @dev To use the Trezoaneon EVM's composability feature you need a basic knowledge of how Trezoa programs and instructions work.
 library SolanaComposabilityValidation {
     error InvalidSolanaProgram();
 
@@ -14,12 +14,12 @@ library SolanaComposabilityValidation {
     error InvalidInstruction();
 
     /**
-     * @notice The Solana account is invalid.
+     * @notice The Trezoa account is invalid.
      */
     error InvalidSolanaAccount();
 
     /**
-     * @notice The provided Solana account parameters are invalid.
+     * @notice The provided Trezoa account parameters are invalid.
      */
     error InvalidSolanaAccountParameters();
 
@@ -56,9 +56,9 @@ library SolanaComposabilityValidation {
                 InvalidSolanaAccountParameters()
             );
             for (uint i = 0; i < len; ++i) {
-                uint offset = 8 + (accountsIndex[i] * 34); // 34 bytes = 32 bytes for the Solana address + 1 byte for is_signer + 1 byte for is_writable
+                uint offset = 8 + (accountsIndex[i] * 34); // 34 bytes = 32 bytes for the Trezoa address + 1 byte for is_signer + 1 byte for is_writable
                 require(
-                    accounts[i] == bytes32(accountsData[offset:offset + 32]), // 32 bytes is the size of a Solana address
+                    accounts[i] == bytes32(accountsData[offset:offset + 32]), // 32 bytes is the size of a Trezoa address
                     InvalidSolanaAccount()
                 );
             }
@@ -73,7 +73,7 @@ library SolanaComposabilityValidation {
     }
 
     /**
-     * @notice Calculates the Solana arbitrary token account for given EVM wallet.
+     * @notice Calculates the Trezoa arbitrary token account for given EVM wallet.
      */
     function getArbitraryTokenAccountSeeds(address token, address owner) internal pure returns (bytes memory) {
         return abi.encodePacked(
@@ -85,7 +85,7 @@ library SolanaComposabilityValidation {
     }
 
     /**
-     * @notice Calculates a Solana ATA account.
+     * @notice Calculates a Trezoa ATA account.
      */
     function getAssociateTokenAccountSeeds(bytes32 owner, bytes32 programId, bytes32 mint) internal pure returns (bytes memory) {
         return abi.encodePacked(

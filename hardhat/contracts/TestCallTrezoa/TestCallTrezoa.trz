@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-import './interfaces/ICallSolana.sol';
+import './interfaces/ICallSolana.trz';
 
 contract TestCallSolana {
     ICallSolana public constant CALL_SOLANA = ICallSolana(0xFF00000000000000000000000000000000000006);

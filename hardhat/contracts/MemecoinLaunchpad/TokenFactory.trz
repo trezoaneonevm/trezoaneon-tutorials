@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.trz";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.trz";
+import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.trz";
 
-import {BondingCurve} from "./BondingCurve.sol";
-import {CallSolana} from "./CallSolana.sol";
-import {IERC20ForSplFactory} from "./interfaces/IERC20ForSplFactory.sol";
-import {IERC20} from "./interfaces/IERC20.sol";
+import {BondingCurve} from "./BondingCurve.trz";
+import {CallSolana} from "./CallSolana.trz";
+import {IERC20ForSplFactory} from "./interfaces/IERC20ForSplFactory.trz";
+import {IERC20} from "./interfaces/IERC20.trz";
 
 /// @title TokenFactory
 /// @notice Factory contract for creating and managing memecoin tokens with Raydium integration
@@ -27,7 +27,7 @@ contract TokenFactory is ReentrancyGuard, Ownable, CallSolana {
     }
 
     /// @notice Structure for composability request parameters
-    /// @param lamports Array of lamport amounts for Solana transactions
+    /// @param lamports Array of lamport amounts for Trezoa transactions
     /// @param salt Array of salt values for transaction uniqueness
     /// @param instruction Array of instructions to execute
     struct ComposabilityRequest {
@@ -101,7 +101,7 @@ contract TokenFactory is ReentrancyGuard, Ownable, CallSolana {
         feePercent = _feePercent;
         
         wsolDecimals = IERC20(_wsolToken).decimals();
-        fundingGoal = 10**wsolDecimals / 10; // 0.1 SOL
+        fundingGoal = 10**wsolDecimals / 10; // 0.1 TRZ
     }
 
     /// @notice Updates the bonding curve contract address
@@ -145,7 +145,7 @@ contract TokenFactory is ReentrancyGuard, Ownable, CallSolana {
     /// @notice Buys tokens during the funding phase. If funding goal is reached, creates Raydium pool
     /// @param tokenAddress Address of the token to buy
     /// @param wsolAmount Amount of WSOL to spend
-    /// @param composabilityRequest Parameters for Solana transaction composability
+    /// @param composabilityRequest Parameters for Trezoa transaction composability
     /// @param payerTokenAccounts Token account addresses for the payer
     function buy(
         address tokenAddress, 

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-import './interfaces/IERC20.sol';
-import './interfaces/ICallSolana.sol';
-import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import './interfaces/IERC20.trz';
+import './interfaces/ICallSolana.trz';
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.trz";
 
 contract TestVaultCraftFlow is Ownable {
     ICallSolana public constant CALL_SOLANA = ICallSolana(0xFF00000000000000000000000000000000000006);
@@ -28,7 +28,7 @@ contract TestVaultCraftFlow is Ownable {
     }
 
     /**
-     * @notice Calculates the Solana arbitrary token account of a given EVM wallet.
+     * @notice Calculates the Trezoa arbitrary token account of a given EVM wallet.
      */
     function getNeonArbitraryTokenAccount(address token, address evm_address) public view returns (bytes32) {
         return CALL_SOLANA.getSolanaPDA(
@@ -43,7 +43,7 @@ contract TestVaultCraftFlow is Ownable {
     }
 
     /**
-     * @notice Calculates a Solana ATA account.
+     * @notice Calculates a Trezoa ATA account.
      */
     function getAssociateTokenAccount(bytes32 svm_address, bytes32 mint) public view returns (bytes32) {
         return CALL_SOLANA.getSolanaPDA(

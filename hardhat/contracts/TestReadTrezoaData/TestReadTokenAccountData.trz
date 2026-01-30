@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-import "./SolanaDataConverterLib.sol";
-import "./QueryAccount.sol";
+import "./SolanaDataConverterLib.trz";
+import "./QueryAccount.trz";
 
 
 contract TestReadTokenAccountData {
