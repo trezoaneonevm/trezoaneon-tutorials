@@ -12,7 +12,7 @@ const {
     createInitializeMint2Instruction
 } = require('@trezoa/tpl-token');
 const { Trezoaplex } = require("@trezoaplex-foundation/js");
-const { createCreateMetadataAccountV3Instruction } = require('@trezoaplex-foundation/mpl-token-metadata');
+const { createCreateMetadataAccountV3Instruction } = require('@trezoaplex-foundation/tpl-token-metadata');
 const { config } = require('./config');
 
 async function main() {

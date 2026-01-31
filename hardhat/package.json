@@ -36,7 +36,7 @@
     "@trezoa-xyz/trezoaanchor": "^0.29.0",
     "@ethersproject/address": "^5.7.0",
     "@trezoaplex-foundation/js": "^0.20.1",
-    "@trezoaplex-foundation/mpl-token-metadata": "^2.13.0",
+    "@trezoaplex-foundation/tpl-token-metadata": "^2.13.0",
     "@openzeppelin/contracts-upgradeable": "^5.2.0",
     "@orao-network/trezoa-vrf": "^0.4.0",
     "@orca-so/common-sdk": "^0.6.0-alpha.3",
